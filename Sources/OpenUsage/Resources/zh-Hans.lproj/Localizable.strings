@@ -1,0 +1,284 @@
+/* General chrome */
+"Options" = "选项";
+"Customize" = "自定义";
+"Customize…" = "自定义…";
+"Settings" = "设置";
+"Quit OpenUsage" = "退出 OpenUsage";
+"About OpenUsage" = "关于 OpenUsage";
+"Share Screenshot" = "分享截图";
+"Check for Updates…" = "检查更新…";
+"Back" = "返回";
+"Reset" = "重置";
+"Reset All" = "全部重置";
+"Cancel" = "取消";
+"Hide" = "隐藏";
+"Use" = "使用";
+"Save" = "保存";
+"Install…" = "安装…";
+"Uninstall" = "卸载";
+"None" = "无";
+
+/* Settings sections */
+"General" = "通用";
+"Appearance" = "外观";
+"Usage Display" = "用量显示";
+"Notifications" = "通知";
+"Privacy" = "隐私";
+"Command Line" = "命令行";
+"Advanced" = "高级";
+"Updates" = "更新";
+"iCloud Sync" = "iCloud 同步";
+
+/* Settings rows */
+"Show Total Spend" = "显示总花费";
+"Launch at Login" = "登录时启动";
+"Global Shortcut" = "全局快捷键";
+"Icon Style" = "图标样式";
+"Theme" = "主题";
+"Density" = "密度";
+"Reduce Animations" = "减少动画";
+"Time Format" = "时间格式";
+"Increase Transparency" = "提高透明度";
+"Party Mode" = "派对模式";
+"Drunk Mode" = "微醺模式";
+"Show Usage As" = "用量显示为";
+"Reset Times" = "重置时间";
+"Always Show Pacing" = "始终显示消耗节奏";
+"Hide From Screen Share" = "屏幕共享时隐藏用量";
+"Sync Across Macs" = "在多台 Mac 间同步";
+"Terminal Helper" = "终端助手";
+"Log Level" = "日志级别";
+"Copy Log Path" = "复制日志路径";
+"Reveal in Finder" = "在 Finder 中显示";
+"Reset All Settings…" = "重置全部设置…";
+"Reset All Settings?" = "重置全部设置？";
+"Update Automatically" = "自动更新";
+"Beta Updates" = "测试版更新";
+"Open System Settings" = "打开系统设置";
+"Allow Notifications" = "允许通知";
+"API Key" = "API 密钥";
+"Cost Estimates" = "费用估算";
+"Fallback Model" = "备用模型";
+"Unavailable Model" = "无价格模型";
+"Unavailable" = "不可用";
+"This Mac" = "本机";
+
+/* Settings help */
+"Choose what's visible and where" = "选择显示哪些内容、显示在哪里";
+"Notifications, appearance and more" = "通知、外观等";
+"Open OpenUsage from anywhere" = "从任意位置打开 OpenUsage";
+"Show how you're pacing on every metric, not just ones near their limit" = "在每项指标上都显示消耗节奏，不只是接近上限的项目";
+"While your screen is shared or recorded, the menu bar shows “OpenUsage” instead of your usage." = "共享或录制屏幕时，菜单栏只显示 “OpenUsage”，不显示用量。";
+"Help make OpenUsage better by sharing anonymous usage analytics" = "分享匿名使用分析，帮助改进 OpenUsage";
+"A daily anonymous active ping and crash reports are always sent. This toggle shares extra anonymous usage analytics — provider refreshes and error types. No account details, credentials, or usage values are sent." = "每天会发送一次匿名活跃心跳和崩溃报告。打开此项还会分享额外的匿名分析（服务刷新和错误类型）。不会发送账号、凭证或用量数值。";
+"Receive pre-release builds before they ship to everyone" = "在正式发布前接收预发布版本";
+"Adds a global `openusage` command agents can use to monitor limits." = "添加全局 `openusage` 命令，供智能体查询额度。";
+"Shares usage history through iCloud, so you can see one combined summary for all your Macs." = "通过 iCloud 共享用量历史，汇总你所有 Mac 上的数据。";
+"Waiting for this Mac’s first iCloud update…" = "正在等待本机首次 iCloud 更新…";
+"Party mode is on, so this stays paused." = "派对模式已开启，此项暂停生效。";
+"macOS Reduce Transparency or Increase Contrast is on, so this stays paused." = "系统已开启“降低透明度”或“提高对比度”，此项暂停生效。";
+"macOS Reduce Transparency or Increase Contrast is on, so the party stays paused." = "系统已开启“降低透明度”或“提高对比度”，派对效果暂停。";
+"Notifications are turned off for OpenUsage. Enable them in System Settings." = "OpenUsage 的通知已被关闭。请在系统设置中启用。";
+"OpenUsage needs permission to send alerts." = "OpenUsage 需要通知权限才能发送提醒。";
+"Couldn't copy the log path to the clipboard." = "无法将日志路径复制到剪贴板。";
+"Restores every setting and customization to its default and turns providers back on for the tools you have installed. If iCloud sync is on, it turns off and this Mac's synced history is removed. This cannot be undone." = "将所有设置和自定义恢复为默认，并重新打开本机已安装工具对应的服务。若已开启 iCloud 同步，会将其关闭并删除本机已同步的历史。此操作无法撤销。";
+"Turns providers back on for the tools you have installed and resets every provider's metrics and order. Are you sure?" = "将已安装工具对应的服务重新打开，并重置每个服务的指标与顺序。确定吗？";
+"Estimate costs for models that don't have known pricing." = "为尚无公开价格的模型估算费用。";
+"This model's pricing is unavailable. Choose another model or None." = "该模型暂无价格。请另选模型或选“无”。";
+
+/* Appearance / density / time */
+"System" = "跟随系统";
+"Light" = "浅色";
+"Dark" = "深色";
+"Default" = "默认";
+"Compact" = "紧凑";
+"Text" = "文字";
+"Bars" = "条形";
+"Used" = "已用";
+"Left" = "剩余";
+"Countdown" = "倒计时";
+"Exact Time" = "精确时间";
+"Auto" = "自动";
+"12-hour" = "12 小时制";
+"24-hour" = "24 小时制";
+"Error" = "错误";
+"Warning" = "警告";
+"Info" = "信息";
+"Debug" = "调试";
+
+/* Notifications */
+"Almost Out" = "即将用尽";
+"Cutting It Close" = "比较接近上限";
+"Will Run Out" = "将会提前用完";
+"Under 10% usage remaining for this window." = "当前周期剩余用量不足 10%。";
+"Projected to finish close to your limit." = "按当前节奏，周期结束时会接近上限。";
+"Projected to finish before the limit resets." = "按当前节奏，会在重置前用完。";
+"Alert when a limit drops below 10% remaining." = "剩余不足 10% 时提醒。";
+"Alert when a limit is projected to finish with little left." = "预计周期结束时所剩无几时提醒。";
+"Alert when a limit is projected to finish before it resets." = "预计会在重置前用完时提醒。";
+
+/* Dashboard / customize */
+"Welcome to OpenUsage" = "欢迎使用 OpenUsage";
+"We set you up with the AI tools found on your Mac. Add or hide providers any time." = "已根据本机检测到的 AI 工具完成初始设置。随时可以添加或隐藏服务。";
+"Open Customize" = "打开自定义";
+"Turn on Customize to choose what to show." = "打开“自定义”以选择要显示的内容。";
+"Always Visible" = "始终显示";
+"On Demand" = "按需显示";
+"Drag metrics here" = "将指标拖到这里";
+"Update Available" = "有可用更新";
+"Install Update" = "安装更新";
+"No Enabled Providers" = "没有已启用的服务";
+"No metrics to show" = "没有可显示的指标";
+"Monitor Your AI Subscriptions with OpenUsage" = "用 OpenUsage 监控你的 AI 订阅";
+"Type Shortcut…" = "输入快捷键…";
+"Record Shortcut" = "录制快捷键";
+"Clear Shortcut" = "清除快捷键";
+"Reset All Customization?" = "重置全部自定义？";
+
+/* Metric titles (display only — matching keys stay English) */
+"Session" = "会话";
+"Weekly" = "每周";
+"Monthly" = "每月";
+"Daily" = "每天";
+"Today" = "今天";
+"Yesterday" = "昨天";
+"Last 30 Days" = "近 30 天";
+"30 Days" = "30 天";
+"This Week" = "本周";
+"This Month" = "本月";
+"Credits" = "额度";
+"Balance" = "余额";
+"Extra Usage" = "额外用量";
+"Extra Balance" = "额外余额";
+"Total Usage" = "总用量";
+"Cursor Models" = "Cursor 模型";
+"Other Models" = "其他模型";
+"Grok Bot" = "Grok Bot";
+"On-demand" = "按需";
+"Requests" = "请求";
+"Chat" = "对话";
+"Completions" = "补全";
+"Org Credits" = "组织额度";
+"Org Spend" = "组织花费";
+"Rate Limit Resets" = "速率限制重置";
+"Web Searches" = "网页搜索";
+"Usage Trend" = "用量趋势";
+"Key Limit" = "密钥上限";
+"Spark" = "Spark";
+"Spark Weekly" = "Spark 每周";
+"Fable" = "Fable";
+"Sonnet" = "Sonnet";
+"Claude Weekly" = "Claude 每周";
+"Total Usage" = "总用量";
+"Pay as you go" = "按量付费";
+"Total Spend" = "总花费";
+"Cost" = "费用";
+"Cost/MTok" = "每百万 token 费用";
+"Tokens" = "Token";
+
+/* Units / trailing words */
+"used" = "已用";
+"left" = "剩余";
+"spent" = "已花费";
+"credits" = "额度";
+"tokens" = "token";
+"requests" = "请求";
+"resets" = "次重置";
+"searches" = "次搜索";
+"available" = "可用";
+"limit" = "上限";
+"purchased" = "已购买";
+"dollars" = "美元";
+"million" = "百万";
+"billion" = "十亿";
+"thousand" = "千";
+"MTok" = "百万 token";
+
+/* Status / empty */
+"No data" = "暂无数据";
+"Not started" = "尚未开始";
+"Outdated" = "数据过期";
+"Limit reached" = "已达上限";
+"Will reach limit" = "即将达到上限";
+"Refreshing" = "正在刷新";
+"Status" = "状态";
+"Dashboard" = "控制台";
+"Usage" = "用量";
+"Note" = "说明";
+"No usage data" = "暂无用量数据";
+
+/* Formatters */
+"soon" = "即将";
+"Resets soon" = "即将重置";
+"Resets in %@" = "将在 %@ 后重置";
+"Resets %@" = "%@重置";
+"Limit soon" = "即将达到上限";
+"Limit in %@" = "将在 %@ 后达到上限";
+"Limit %@" = "%@达到上限";
+"Reset expires soon" = "即将失效";
+"Reset expires in %@" = "%@ 后失效";
+"Reset expires %@" = "%@失效";
+"today at %@" = "今天 %@";
+"tomorrow at %@" = "明天 %@";
+"%@ at %@" = "%@ %@";
+"%dd %dh" = "%d天 %d小时";
+"%dh %dm" = "%d小时 %d分";
+"%dh" = "%d小时";
+"%dm" = "%d分钟";
+"%@ limit" = "%@ 上限";
+"%@ %@" = "%@ %@";
+"%lld available" = "还有 %lld 个";
+"%lld metrics" = "%lld 项指标";
+"Hide %@" = "隐藏 %@";
+"Refresh %@" = "刷新 %@";
+"Open %@" = "打开 %@";
+"Copy %@ Screenshot" = "复制 %@ 截图";
+"Last updated %@ ago" = "%@ 前更新";
+"Updated %@" = "更新于 %@";
+"OpenUsage %@ is ready to download." = "OpenUsage %@ 已可下载。";
+"%@, opens in browser" = "%@，在浏览器中打开";
+
+/* Tooltips / notices */
+"Estimated locally, so it may be off" = "本地估算，可能有偏差";
+"From your Cursor usage history." = "来自 Cursor 用量历史。";
+"Sessions start after you send your first message." = "发送第一条消息后，会话周期才会开始。";
+"Unknown model found" = "发现未知模型";
+"Unknown models found" = "发现未知模型";
+"Resets expire in:" = "重置将在以下时间失效：";
+"Resets expire:" = "重置失效时间：";
+"No cost data for this period" = "该周期暂无费用数据";
+"No cost-per-token data for this period" = "该周期暂无每 token 费用数据";
+"No token data for this period" = "该周期暂无 token 数据";
+"You have no rate limit resets" = "没有可用的速率限制重置";
+"Expiry times unavailable" = "无法获取失效时间";
+"Use this reset?" = "使用这次重置？";
+"Immediately reset your usage limits. This can't be undone." = "立即重置用量上限。此操作无法撤销。";
+"Resetting your usage…" = "正在重置用量…";
+"This period used a model with unknown pricing" = "该周期使用了尚无价格的模型";
+"~%d%% spare" = "余量约 %d%%";
+"~%d%% left at reset" = "重置时预计剩余 %d%%";
+"~%d%% used at reset" = "重置时预计已用 %d%%";
+"~%d%% over limit at reset" = "重置时预计超出 %d%%";
+"~100% used at reset" = "重置时预计用尽";
+
+/* Floating rail */
+"Floating Rail" = "悬浮胶囊";
+"Show Floating Rail" = "显示悬浮胶囊";
+"Position" = "位置";
+"Left Edge" = "屏幕左侧";
+"Right Edge" = "屏幕右侧";
+"Free" = "自由摆放";
+"Hide When Not Hovered" = "鼠标离开时收起";
+"Hover a ring to see every quota. Leave the rail to hide it." = "把指针移到圆环上即可查看该服务的全部额度；移开后胶囊会收起。";
+"A freely placed rail always stays open." = "自由摆放时胶囊始终展开。";
+"%@ Usage" = "%@ 用量";
+"%@ Used" = "%@ 已用";
+"Turn on OpenCode or Cursor in Customize to fill the rail." = "请在「自定义」中启用 OpenCode 或 Cursor，胶囊才有内容可显示。";
+"Floating Usage Rail" = "用量悬浮胶囊";
+"Show Usage Rail" = "展开用量胶囊";
+"Refresh Usage" = "刷新用量";
+"Refreshing…" = "正在刷新…";
+"%@ usage" = "%@ 用量";
+
+/* Links */
+"API Keys" = "API 密钥";

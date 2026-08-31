@@ -13,18 +13,18 @@ struct CodexPricingSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: density.headerToCardSpacing) {
-            Text("Cost Estimates")
+            Text(L10n.t("Cost Estimates"))
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 8)
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: 10) {
-                    Text("Fallback Model")
+                    Text(L10n.t("Fallback Model"))
                     Spacer(minLength: 8)
                     Picker("Fallback Model", selection: $selectedModel) {
-                        Text("None").tag(CodexFallbackModelSetting.none)
+                        Text(L10n.t("None")).tag(CodexFallbackModelSetting.none)
                         if selectionUnavailable {
-                            Text("Unavailable Model").tag(selectedModel)
+                            Text(L10n.t("Unavailable Model")).tag(selectedModel)
                         }
                         ForEach(options) { option in
                             Text(option.title).tag(option.id)
@@ -48,14 +48,14 @@ struct CodexPricingSection: View {
                     .padding(.horizontal, 12)
                     .padding(.bottom, 8)
                 }
-                Text("Estimate costs for models that don't have known pricing.")
+                Text(L10n.t("Estimate costs for models that don't have known pricing."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, 12)
                     .padding(.bottom, 10)
                 if selectionUnavailable && !isLoading {
-                    Text("This model's pricing is unavailable. Choose another model or None.")
+                    Text(L10n.t("This model's pricing is unavailable. Choose another model or None."))
                         .font(.caption)
                         .foregroundStyle(Theme.notice)
                         .padding(.horizontal, 12)

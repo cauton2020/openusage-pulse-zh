@@ -34,10 +34,12 @@ enum Formatters {
         calendar: Calendar = .current
     ) -> String? {
         guard let when = whenLabel(at: date, mode: mode, now: now, calendar: calendar) else { return nil }
-        if when == imminent { return "\(prefix) \(when)" }
+        if when == imminent || when == L10n.t("soon") {
+            return L10n.t("\(prefix) soon")
+        }
         switch mode {
-        case .relative: return "\(prefix) in \(when)"
-        case .absolute: return "\(prefix) \(when)"
+        case .relative: return L10n.format("\(prefix) in %@", when)
+        case .absolute: return L10n.format("\(prefix) %@", when)
         }
     }
 
@@ -65,9 +67,9 @@ enum Formatters {
             ).day ?? 0
             // The wall-clock part honors the user's Auto/12h/24h time-format setting.
             let time = TimeFormatSetting.current.shortTime(date)
-            if dayDiff <= 0 { return "today at \(time)" }
-            if dayDiff == 1 { return "tomorrow at \(time)" }
-            return "\(monthDayLabel(date)) at \(time)"
+            if dayDiff <= 0 { return L10n.format("today at %@", time) }
+            if dayDiff == 1 { return L10n.format("tomorrow at %@", time) }
+            return L10n.format("%@ at %@", monthDayLabel(date), time)
         }
     }
 
@@ -94,11 +96,11 @@ enum Formatters {
         let minutes = totalMinutes % 60
 
         if days > 0 {
-            return "\(days)d \(hours)h"
+            return L10n.format("%dd %dh", days, hours)
         }
         if hours > 0 {
-            return minutes > 0 ? "\(hours)h \(minutes)m" : "\(hours)h"
+            return minutes > 0 ? L10n.format("%dh %dm", hours, minutes) : L10n.format("%dh", hours)
         }
-        return "\(minutes)m"
+        return L10n.format("%dm", minutes)
     }
 }

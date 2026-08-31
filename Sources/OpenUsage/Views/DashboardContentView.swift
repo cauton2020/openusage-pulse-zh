@@ -54,7 +54,7 @@ struct DashboardContentView: View {
                 .padding(.bottom, density.sectionSpacing)
         }
         if layout.displayGroups.isEmpty {
-            Text("Turn on Customize to choose what to show.")
+            Text(L10n.t("Turn on Customize to choose what to show."))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

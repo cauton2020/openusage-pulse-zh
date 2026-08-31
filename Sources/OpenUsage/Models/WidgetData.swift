@@ -191,18 +191,17 @@ struct WidgetData: Hashable {
         var tooltip: String? {
             switch self {
             case .noData, .level: return nil
-            case .spent: return "Limit reached"
+            case .spent: return L10n.t("Limit reached")
             case .healthy(let projectedFraction):
                 let left = Int(((1 - projectedFraction) * 100).rounded())
-                return "~\(left)% left at reset"
+                return L10n.format("~%d%% left at reset", left)
             case .closeToLimit(_, let projectedFraction):
                 let used = Int((projectedFraction * 100).rounded())
-                return "~\(used)% used at reset"
+                return L10n.format("~%d%% used at reset", used)
             case .runningOut(_, let projectedFraction):
-                guard projectedFraction > 1 else { return "~100% used at reset" }
-                // Floored to 1% so a bar projected even slightly over never reads "~0% over limit".
+                guard projectedFraction > 1 else { return L10n.t("~100% used at reset") }
                 let over = max(1, Int(((projectedFraction - 1) * 100).rounded()))
-                return "~\(over)% over limit at reset"
+                return L10n.format("~%d%% over limit at reset", over)
             }
         }
 
@@ -256,7 +255,7 @@ struct WidgetData: Hashable {
         }
         if let first = selectedValues.first {
             if let traySuffix, first.kind == .count {
-                return "\(MetricFormatter.number(first.number, kind: .count, style: .tray)) \(traySuffix)"
+                return "\(MetricFormatter.number(first.number, kind: .count, style: .tray)) \(L10n.t(traySuffix))"
             }
             return MetricFormatter.string(for: first, style: .tray)
         }
@@ -273,7 +272,7 @@ struct WidgetData: Hashable {
         }
         // The unit (e.g. "credits") belongs in boundedSubtitle; the headline carries the mode word.
         // `WidgetDisplayMode.label` is the single source for "Used"/"Left", so there's no second copy.
-        return "\(valueText) \(displayMode.label.lowercased())"
+        return "\(valueText) \(L10n.t(displayMode.label))"
     }
 
     /// Subtitle under the bounded headline (reset timing or limit context).
@@ -287,7 +286,7 @@ struct WidgetData: Hashable {
         // Any cycle-based metric (e.g. requests) shows its reset cadence when no exact reset date exists.
         if let periodDurationMs,
            let duration = Formatters.compactDuration(TimeInterval(periodDurationMs) / 1000) {
-            return "Resets in \(duration)"
+            return L10n.format("Resets in %@", duration)
         }
         switch kind {
         case .percent:
@@ -298,7 +297,7 @@ struct WidgetData: Hashable {
             guard let limit else { return nil }
             let digits = limit.rounded() == limit ? 0 : 2
             let amount = Formatters.currency(limit, fractionDigits: digits)
-            return "\(amount) \(limitNoun ?? "limit")"
+            return "\(amount) \(L10n.t(limitNoun ?? "limit"))"
         case .count:
             // The unit (e.g. "credits") shows whether the count is bounded or a plain balance.
             return countSuffix
@@ -316,7 +315,7 @@ struct WidgetData: Hashable {
     /// `unboundedValueWord` when set (extras always read "1,503 left", spend rows "$12.34 spent");
     /// otherwise it falls back to the global left/used mode word.
     var unboundedDetail: String {
-        guard hasData else { return Self.noDataSubtitle }
+        guard hasData else { return L10n.t(Self.noDataSubtitle) }
         if let valueTextOverride { return valueTextOverride }
         let selected = selectedValues
         if !selected.isEmpty {
@@ -326,16 +325,16 @@ struct WidgetData: Hashable {
             if selected.count == 1 {
                 let value = selected[0]
                 if value.kind == .dollars, let word = unboundedValueWord {
-                    return "\(MetricFormatter.number(value.number, kind: .dollars, style: .row)) \(word)"
+                    return "\(MetricFormatter.number(value.number, kind: .dollars, style: .row)) \(L10n.t(word))"
                 }
                 return MetricFormatter.string(for: value, style: .row)
             }
             return selected.map { MetricFormatter.string(for: $0, style: .row) }.joined(separator: " · ")
         }
         // Fallback for an unbounded row without typed values: "<value> <suffix> <word>".
-        let word = unboundedValueWord ?? displayMode.label.lowercased()
+        let word = unboundedValueWord.map(L10n.t) ?? L10n.t(displayMode.label)
         if kind == .count, let countSuffix {
-            return "\(valueText) \(countSuffix) \(word)"
+            return "\(valueText) \(L10n.t(countSuffix)) \(word)"
         }
         return "\(valueText) \(word)"
     }
@@ -387,7 +386,7 @@ struct WidgetData: Hashable {
         guard !entries.isEmpty else { return nil }
         // The header carries the verb; "in" only fits the relative durations beneath it (absolute
         // entries already read "Feb 15 at 3:45 PM").
-        let header = resetDisplayMode == .relative ? "Resets expire in:" : "Resets expire:"
+        let header = resetDisplayMode == .relative ? L10n.t("Resets expire in:") : L10n.t("Resets expire:")
         return ([header] + entries).joined(separator: "\n")
     }
 
@@ -402,7 +401,7 @@ struct WidgetData: Hashable {
     /// known pricing, so the triangle and its tooltip stay off.
     var unknownModelTooltip: String? {
         guard hasUnknownModels else { return nil }
-        let header = unknownModels.count == 1 ? "Unknown model found" : "Unknown models found"
+        let header = unknownModels.count == 1 ? L10n.t("Unknown model found") : L10n.t("Unknown models found")
         return ([header] + unknownModels.map { "- \($0)" }).joined(separator: "\n")
     }
 
@@ -514,7 +513,7 @@ extension WidgetData {
                 let projected = result.projectedUsage / ctx.limit
                 let spare = Int(((1 - projected) * 100).rounded())
                 guard spare >= 1 else { return .runningOut(eta: nil, projectedFraction: projected) }
-                return .closeToLimit(spare: "~\(spare)% spare", projectedFraction: projected)
+                return .closeToLimit(spare: L10n.format("~%d%% spare", spare), projectedFraction: projected)
             case .behind:
                 // Coarse whole-percent meters can read 1% used very early in a window; linear
                 // extrapolation then projects a bogus blow-out while the headline still shows ~99%
@@ -565,9 +564,9 @@ extension WidgetData {
     /// `boundedSubtitle`, but a concrete reset honors `resetDisplayMode` (relative ⟷ absolute).
     /// Claude and Antigravity session rows show "Not started" while the rolling window has not begun.
     func boundedTrailingText(now: Date = Date()) -> String? {
-        guard hasData else { return Self.noDataSubtitle }
+        guard hasData else { return L10n.t(Self.noDataSubtitle) }
         if let subtitleOverride { return subtitleOverride }
-        if isFreshSessionWindow(now: now) { return "Not started" }
+        if isFreshSessionWindow(now: now) { return L10n.t("Not started") }
         if let resetsAt {
             return resetDisplayMode == .absolute
                 ? Formatters.resetAbsoluteLabel(at: resetsAt, now: now)

@@ -31,6 +31,17 @@ time; it also reports unavailable iCloud, loading, write, and malformed-file sta
 | Time Format | Auto / 12-hour / 24-hour | How exact times read (e.g. "Resets today at 6:38 PM" vs "18:38"). Auto follows the system. |
 | Increase Transparency | Off / On | Off (default) keeps the popover a solid panel. On makes it translucent so your desktop shows through, while keeping the numbers and Options control legible with adaptive surfaces. It pauses automatically when you have the macOS **Reduce Transparency** or **Increase Contrast** accessibility setting turned on (a note explains why), so it never works against those preferences. |
 
+## Floating Rail
+
+An always-on-top pill that keeps your OpenCode and Cursor quota rings in view while the popover is
+closed. Off by default. See [Floating rail](floating-rail.md) for the full behavior.
+
+| Setting | Options | What it does |
+|---|---|---|
+| Show Floating Rail | on/off | Whether the rail shows. Off by default; it hides itself anyway when both OpenCode and Cursor are turned off in Customize. |
+| Position | Left Edge / Right Edge / Free | Which side of the screen the rail fuses to, or Free to stand on the desktop. Dragging the rail changes this too — bring it near a side to dock, pull it away to float. |
+| Hide When Not Hovered | on/off | On by default. A docked rail winds down to a sliver at the screen edge when the pointer leaves. Hover a ring to see every quota in a card beside it. Disabled while the rail is free, which always stays open. |
+
 ## Usage Display
 
 | Setting | Options | What it does |
@@ -71,7 +82,7 @@ All three alerts default off. The first time you turn one on, OpenUsage asks for
 
 See [Logging](logging.md) for the full behavior: subsystem tags, the file size cap, and the guarantee that secrets are never written.
 
-**Reset All Settings…** restores every setting on this screen to its default — appearance, usage display, notifications, privacy, log level, the global shortcut (cleared), Launch at Login (turned off), iCloud sync (turned off), and the update preferences (stable channel, automatic checks on) — and also resets all customization, exactly like Customize's Reset All: default layout, order, and menu-bar stars, with providers turned back on for the tools you have installed. The reset cannot be undone.
+**Reset All Settings…** restores every setting on this screen to its default — appearance, the floating rail (hidden, right edge, auto-hiding), usage display, notifications, privacy, log level, the global shortcut (cleared), Launch at Login (turned off), iCloud sync (turned off), and the update preferences (stable channel, automatic checks on) — and also resets all customization, exactly like Customize's Reset All: default layout, order, and menu-bar stars, with providers turned back on for the tools you have installed. The reset cannot be undone.
 
 Not touched: provider logins and API keys, cached usage data, and your extra-analytics choice. Turning iCloud sync off as part of the reset works exactly like flipping its toggle off: this Mac's synced history is removed from the shared iCloud data, and your other Macs keep their own.
 

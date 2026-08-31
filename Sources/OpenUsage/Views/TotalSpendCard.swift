@@ -79,13 +79,13 @@ struct TotalSpendCard: View {
                     if option == metric {
                         Label(option.title, systemImage: "checkmark")
                     } else {
-                        Text(option.title)
+                        Text(L10n.t(option.title))
                     }
                 }
             }
         } label: {
             HStack(spacing: 4) {
-                Text(metric.title)
+                Text(L10n.t(metric.title))
                     .font(.system(size: density.headerPointSize, weight: .semibold))
                     .foregroundStyle(.primary)
                     .lineLimit(1)

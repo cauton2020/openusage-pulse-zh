@@ -66,6 +66,11 @@ cp "$BUILD_BINARY" "$APP_BINARY"
 cp "$BUILD_CLI_BINARY" "$CLI_BINARY"
 chmod +x "$APP_BINARY"
 chmod +x "$CLI_BINARY"
+
+echo "==> staging zh-Hans localization"
+mkdir -p "$APP_RESOURCES/zh-Hans.lproj"
+cp "$ROOT_DIR/Sources/OpenUsage/Resources/zh-Hans.lproj/Localizable.strings" \
+  "$APP_RESOURCES/zh-Hans.lproj/Localizable.strings"
 # The shared module links Sparkle even though the one-shot CLI never initializes the updater. Helpers
 # sit one directory below Contents, so give dyld the same embedded-framework location as the app binary.
 install_name_tool -add_rpath "@executable_path/../Frameworks" "$CLI_BINARY"
@@ -138,6 +143,13 @@ cat >"$INFO_PLIST" <<PLIST
   <string>$APP_BUILD</string>
   <key>LSMinimumSystemVersion</key>
   <string>$MIN_SYSTEM_VERSION</string>
+  <key>CFBundleDevelopmentRegion</key>
+  <string>en</string>
+  <key>CFBundleLocalizations</key>
+  <array>
+    <string>en</string>
+    <string>zh-Hans</string>
+  </array>
   <key>CFBundleIconName</key>
   <string>AppIcon</string>
   <key>LSUIElement</key>

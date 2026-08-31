@@ -6,6 +6,7 @@ What the app does and how it behaves. These pages describe **behavior, not visua
 
 - [Dashboard](dashboard.md) — the popover: rows, toggles, reordering, keyboard shortcuts
 - [Menu bar](menu-bar.md) — pinning metrics into the menu bar
+- [Floating rail](floating-rail.md) — the always-on-top quota pill for OpenCode and Cursor
 - [Settings](settings.md) — every option, what it changes
 - [Refreshing & caching](refreshing.md) — when data updates and what happens when a fetch fails
 - [iCloud Sync](icloud-sync.md) — how spend history is combined across Macs

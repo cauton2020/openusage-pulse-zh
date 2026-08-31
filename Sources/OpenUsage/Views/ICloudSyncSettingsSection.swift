@@ -7,7 +7,7 @@ struct ICloudSyncSettingsSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: density.headerToCardSpacing) {
             HStack(spacing: 5) {
-                Text("iCloud Sync")
+                Text(L10n.t("iCloud Sync"))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.secondary)
                 Image(systemName: "info.circle")
@@ -23,7 +23,7 @@ struct ICloudSyncSettingsSection: View {
 
             VStack(spacing: 0) {
                 HStack(spacing: 7) {
-                    Text("Sync Across Macs")
+                    Text(L10n.t("Sync Across Macs"))
                     if sync.enabled, sync.isSyncing, sync.serviceError == nil {
                         MotionAwareProgressView(controlSize: .small)
                             .transition(.scale(scale: 0.8).combined(with: .opacity))
@@ -36,7 +36,7 @@ struct ICloudSyncSettingsSection: View {
                 .padding(.horizontal, 12)
                 .padding(.vertical, density.controlRowPadding)
                 .animation(Motion.spring, value: sync.isSyncing)
-                Text("Shares usage history through iCloud, so you can see one combined summary for all your Macs.")
+                Text(L10n.t("Shares usage history through iCloud, so you can see one combined summary for all your Macs."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 12)
@@ -55,7 +55,7 @@ struct ICloudSyncSettingsSection: View {
         if let error = sync.serviceError { inlineNotice(error) }
 
         if sync.displayedDocuments.isEmpty, !sync.isSyncing, sync.serviceError == nil {
-            Text("Waiting for this Mac’s first iCloud update…")
+            Text(L10n.t("Waiting for this Mac’s first iCloud update…"))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 12)
@@ -79,7 +79,7 @@ struct ICloudSyncSettingsSection: View {
                         .lineLimit(1)
                         .truncationMode(.tail)
                     if isThisMac {
-                        Text("This Mac")
+                        Text(L10n.t("This Mac"))
                             .font(.caption2.weight(.medium))
                             .foregroundStyle(.secondary)
                             .padding(.horizontal, 5)
@@ -89,7 +89,7 @@ struct ICloudSyncSettingsSection: View {
                     }
                 }
                 TimelineView(.periodic(from: .now, by: 60)) { context in
-                    Text("Updated \(relativeAge(document.updatedAt, now: context.date))")
+                    Text(L10n.format("Updated %@", relativeAge(document.updatedAt, now: context.date)))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)

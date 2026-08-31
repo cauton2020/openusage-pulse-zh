@@ -66,6 +66,10 @@ The UI reads from a few observable stores:
 - `ProviderEnablementStore` — which providers the user has turned on or off.
 - `ICloudUsageSyncStore` — one coordinated, atomic history file per Mac, iCloud metadata notifications,
   and the visible device/error state. File access is injected for lifecycle and failure tests.
+- `FloatingRailStore` — the [floating rail](floating-rail.md)'s preferences and where it's parked. The
+  placement is stored as fractions of the room the rail has to move in, so it survives a change of
+  display, menu bar, or Dock. Which providers it lists is injected as a closure, so the store never
+  reaches into the layout or enablement stores itself.
 
 Refresh runs on a timer in `AppContainer`; each pass respects the cache, so the network is only hit once a
 snapshot has actually expired.
@@ -83,6 +87,14 @@ ends up unable to receive keystrokes until a second click. A non-activating `NSP
 `canBecomeKey` is `true` takes key focus the instant it opens, so keyboard navigation and the Settings
 shortcut recorder just work. `App/` owns that AppKit layer and hosts the SwiftUI views inside it, so
 the bulk of the UI can stay plain SwiftUI.
+
+The [floating rail](floating-rail.md) is a second, independent window: `FloatingRailController` owns a
+borderless non-activating `NSPanel` that shares the stores with the status item and nothing else.
+Its on-screen behaviour follows [Pulse](https://github.com/qunqin24/Pulse); the code is OpenUsage's. Its
+panel takes mouse events in `sendEvent`, ahead of SwiftUI's hit testing, because that is the only place
+a drag can claim the empty space between the rings without a SwiftUI shape swallowing clicks. The panel
+keeps a fixed height whatever is switched on — the frame is the coordinate space its content is laid
+out in, so resizing it would move the rail within that space and SwiftUI would animate the jump.
 
 SwiftUI measures each screen's content and drives panel resizing on the same animation clock as screen
 navigation. Row positions used for drag reordering stay outside observable view state, so scrolling and

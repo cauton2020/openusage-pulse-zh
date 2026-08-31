@@ -15,9 +15,9 @@ extension PaceMilestone {
     /// User-facing label for the Settings row and the notification title (they match by design).
     var settingLabel: String {
         switch self {
-        case .underTenPercent: return "Almost Out"
-        case .healthyToClose: return "Cutting It Close"
-        case .closeToRunningOut: return "Will Run Out"
+        case .underTenPercent: return L10n.t("Almost Out")
+        case .healthyToClose: return L10n.t("Cutting It Close")
+        case .closeToRunningOut: return L10n.t("Will Run Out")
         }
     }
 
@@ -28,18 +28,18 @@ extension PaceMilestone {
     /// body stays generic and reads well for any metric (sessions, rate-limit resets, spend tiles).
     var body: String {
         switch self {
-        case .underTenPercent: return "Under 10% usage remaining for this window."
-        case .healthyToClose: return "Projected to finish close to your limit."
-        case .closeToRunningOut: return "Projected to finish before the limit resets."
+        case .underTenPercent: return L10n.t("Under 10% usage remaining for this window.")
+        case .healthyToClose: return L10n.t("Projected to finish close to your limit.")
+        case .closeToRunningOut: return L10n.t("Projected to finish before the limit resets.")
         }
     }
 
     /// One-sentence Settings tooltip (the (i) beside the row) explaining when this fires.
     var tooltip: String {
         switch self {
-        case .underTenPercent: return "Alert when a limit drops below 10% remaining."
-        case .healthyToClose: return "Alert when a limit is projected to finish with little left."
-        case .closeToRunningOut: return "Alert when a limit is projected to finish before it resets."
+        case .underTenPercent: return L10n.t("Alert when a limit drops below 10% remaining.")
+        case .healthyToClose: return L10n.t("Alert when a limit is projected to finish with little left.")
+        case .closeToRunningOut: return L10n.t("Alert when a limit is projected to finish before it resets.")
         }
     }
 }

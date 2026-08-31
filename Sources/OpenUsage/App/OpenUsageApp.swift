@@ -4,10 +4,13 @@ import AppKit
 public final class AppDelegate: NSObject, NSApplicationDelegate {
     private var container: AppContainer?
     private var statusItemController: StatusItemController?
+    private var floatingRailController: FloatingRailController?
     private var singleInstanceLock: SingleInstanceLock.Token?
     private let updater = UpdaterController()
 
     public override init() {
+        // Local Chinese fork: pin this app's UI to Simplified Chinese without changing macOS language.
+        UserDefaults.standard.set(["zh-Hans"], forKey: "AppleLanguages")
         super.init()
     }
 
@@ -86,6 +89,9 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         let container = AppContainer(isFreshInstall: isFreshInstall)
         self.container = container
         statusItemController = StatusItemController(container: container, updater: updater)
+        // The edge-docked quota rail. Constructed unconditionally but shows nothing until the user
+        // turns it on in Settings, so it can react to that toggle without a second launch.
+        floatingRailController = FloatingRailController(container: container)
         // Starts background update checks (release build only; dormant under preview/`swift run`).
         updater.start()
     }

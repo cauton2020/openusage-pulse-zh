@@ -56,7 +56,7 @@ struct CustomizeProviderDetailView: View {
 
     private func metricSection(_ title: String, metrics: [WidgetDescriptor], providerID: String) -> some View {
         VStack(alignment: .leading, spacing: density.headerToCardSpacing) {
-            Text(title)
+            Text(L10n.t(title))
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 8)
@@ -84,7 +84,7 @@ struct CustomizeProviderDetailView: View {
             .frame(height: 30)
             .padding(8)
             .overlay(
-                Text("Drag metrics here")
+                Text(L10n.t("Drag metrics here"))
                     .font(.caption)
                     .foregroundStyle(.tertiary)
             )

@@ -56,6 +56,7 @@ struct SettingsScreen: View {
             generalSection
             ICloudSyncSettingsSection(sync: container.iCloudSync)
             appearanceSection
+            floatingRailSection
             usageDisplaySection
             notificationsSection
             privacySection
@@ -114,6 +115,38 @@ struct SettingsScreen: View {
                 ShortcutRecorderField(name: .togglePopover, isVisible: layout.screen == .settings)
                     .id(shortcutFieldGeneration)
                     .hoverTooltip("Open OpenUsage from anywhere")
+            }
+        }
+    }
+
+    /// The edge-docked quota rail: a small always-on-screen window showing the OpenCode and Cursor
+    /// subscription rings, so a limit can be checked without opening the popover. Off by default —
+    /// a window that parks itself over the user's work is opt-in.
+    private var floatingRailSection: some View {
+        @Bindable var rail = container.floatingRail
+        return section("Floating Rail") {
+            row("Show Floating Rail") {
+                Toggle("", isOn: $rail.isEnabled)
+                    .settingsSwitchStyle()
+            }
+            if rail.isEnabled {
+                row("Position") {
+                    picker($rail.position, options: RailPosition.allCases, label: \.label)
+                }
+                row("Hide When Not Hovered") {
+                    Toggle("", isOn: $rail.autoCollapse)
+                        .settingsSwitchStyle()
+                        // Off the edge the rail stays open: a pill hiding in the middle of the screen
+                        // is neither out of the way nor easy to find again.
+                        .disabled(!rail.isDocked)
+                }
+                inlineNotice("Hover a ring to see every quota. Leave the rail to hide it.")
+                if !rail.isDocked {
+                    inlineNotice("A freely placed rail always stays open.")
+                }
+                if rail.providerIDs.isEmpty {
+                    inlineNotice("Turn on OpenCode or Cursor in Customize to fill the rail.")
+                }
             }
         }
     }
@@ -208,14 +241,14 @@ struct SettingsScreen: View {
                 Toggle("", isOn: $privacy.hideUsageWhileScreenSharing)
                     .settingsSwitchStyle()
             }
-            Text("While your screen is shared or recorded, the menu bar shows “OpenUsage” instead of your usage.")
+            Text(L10n.t("While your screen is shared or recorded, the menu bar shows “OpenUsage” instead of your usage."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 12)
                 .padding(.bottom, 8)
                 .frame(maxWidth: .infinity, alignment: .leading)
             HStack(alignment: .center, spacing: 10) {
-                Text("Help make OpenUsage better by sharing anonymous usage analytics")
+                Text(L10n.t("Help make OpenUsage better by sharing anonymous usage analytics"))
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 Toggle("", isOn: Binding(
@@ -227,7 +260,7 @@ struct SettingsScreen: View {
             .padding(.horizontal, 12)
             .padding(.vertical, density.controlRowPadding)
             // Daily activity and crash reports are always on; the toggle only gates extra analytics.
-            Text("A daily anonymous active ping and crash reports are always sent. This toggle shares extra anonymous usage analytics — provider refreshes and error types. No account details, credentials, or usage values are sent.")
+            Text(L10n.t("A daily anonymous active ping and crash reports are always sent. This toggle shares extra anonymous usage analytics — provider refreshes and error types. No account details, credentials, or usage values are sent."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 12)
@@ -256,7 +289,7 @@ struct SettingsScreen: View {
                 // the glass background stretches the full row width instead of hugging the text.
                 // (Glass on macOS 26+, bordered fallback on macOS 15.)
                 Button { updater.checkForUpdates() } label: {
-                    Text("Check for Updates…").frame(maxWidth: .infinity)
+                    Text(L10n.t("Check for Updates…")).frame(maxWidth: .infinity)
                 }
                 .glassButtonStyle()
                 .controlSize(.regular)
@@ -278,7 +311,7 @@ struct SettingsScreen: View {
         let needsAttention = notificationsAuth != .authorized && anyToggleOn
         return VStack(alignment: .leading, spacing: density.headerToCardSpacing) {
             HStack(spacing: 6) {
-                Text("Notifications")
+            Text(L10n.t("Notifications"))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.secondary)
                 if needsAttention {
@@ -379,15 +412,15 @@ struct SettingsScreen: View {
             row("Terminal Helper") {
                 switch commandLineTool.status {
                 case .installed:
-                    Button("Uninstall") { commandLineTool.uninstall() }
+                    Button(L10n.t("Uninstall")) { commandLineTool.uninstall() }
                 case .notInstalled:
-                    Button("Install…") { commandLineTool.install() }
+                    Button(L10n.t("Install…")) { commandLineTool.install() }
                 case .conflict:
-                    Text("Unavailable")
+                    Text(L10n.t("Unavailable"))
                         .foregroundStyle(.secondary)
                 }
             }
-            Text("Adds a global `openusage` command agents can use to monitor limits.")
+            Text(L10n.t("Adds a global `openusage` command agents can use to monitor limits."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 12)
@@ -440,7 +473,7 @@ struct SettingsScreen: View {
             Button {
                 isPresentingResetConfirm = true
             } label: {
-                Text("Reset All Settings…")
+                Text(L10n.t("Reset All Settings…"))
                     .foregroundStyle(.red)
                     .frame(maxWidth: .infinity)
             }
@@ -448,16 +481,16 @@ struct SettingsScreen: View {
             .controlSize(.regular)
             .padding(.horizontal, 12)
             .padding(.vertical, density.controlRowPadding)
-            .alert("Reset All Settings?", isPresented: $isPresentingResetConfirm) {
-                Button("Reset", role: .destructive) {
+            .alert(L10n.t("Reset All Settings?"), isPresented: $isPresentingResetConfirm) {
+                Button(L10n.t("Reset"), role: .destructive) {
                     withAnimation(Motion.spring) { container.resetAllSettings() }
                     launchAtLogin.update(to: false)
                     updater.resetToDefaults()
                     shortcutFieldGeneration += 1
                 }
-                Button("Cancel", role: .cancel) {}
+                Button(L10n.t("Cancel"), role: .cancel) {}
             } message: {
-                Text("Restores every setting and customization to its default and turns providers back on for the tools you have installed. If iCloud sync is on, it turns off and this Mac's synced history is removed. This cannot be undone.")
+                Text(L10n.t("Restores every setting and customization to its default and turns providers back on for the tools you have installed. If iCloud sync is on, it turns off and this Mac's synced history is removed. This cannot be undone."))
             }
         }
     }
@@ -466,7 +499,7 @@ struct SettingsScreen: View {
     /// Glass on macOS 26+, bordered fallback on macOS 15.
     private func logButton(_ title: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Text(title).frame(maxWidth: .infinity)
+            Text(L10n.t(title)).frame(maxWidth: .infinity)
         }
         .glassButtonStyle()
         .controlSize(.regular)
@@ -484,7 +517,7 @@ struct SettingsScreen: View {
         @ViewBuilder rows: () -> some View
     ) -> some View {
         VStack(alignment: .leading, spacing: density.headerToCardSpacing) {
-            Text(title)
+            Text(L10n.t(title))
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 8)
@@ -499,7 +532,7 @@ struct SettingsScreen: View {
     /// as a Customize metric row so the cards share one rhythm.
     private func row(_ label: String, @ViewBuilder control: () -> some View) -> some View {
         HStack(spacing: 10) {
-            Text(label)
+            Text(L10n.t(label))
             Spacer(minLength: 8)
             control()
         }
@@ -511,7 +544,7 @@ struct SettingsScreen: View {
     /// General/Advanced error lines and the "this setting is paused" captions (Increase Transparency
     /// paused by a system accessibility setting, or by Party mode taking over the look).
     private func inlineNotice(_ text: String) -> some View {
-        Text(text)
+        Text(L10n.t(text))
             .font(.caption)
             .foregroundStyle(Theme.notice)
             .padding(.horizontal, 12)
@@ -528,7 +561,7 @@ struct SettingsScreen: View {
     ) -> some View {
         Picker("", selection: selection) {
             ForEach(options, id: \.self) { option in
-                Text(label(option)).tag(option)
+                Text(L10n.t(label(option))).tag(option)
             }
         }
         .pickerStyle(.menu)

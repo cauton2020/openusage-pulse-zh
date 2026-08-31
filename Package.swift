@@ -3,6 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "OpenUsage",
+    defaultLocalization: "en",
     platforms: [
         .macOS(.v15)
     ],

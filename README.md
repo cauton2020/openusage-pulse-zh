@@ -1,3 +1,12 @@
+# OpenUsage（简体中文 + 悬浮胶囊）
+
+本仓库基于 [OpenUsage](https://github.com/robinebers/openusage)，并加入了受 [Pulse](https://github.com/qunqin24/Pulse) 启发的悬浮额度胶囊。
+
+- 上游：[robinebers/openusage](https://github.com/robinebers/openusage)（MIT）
+- 悬浮胶囊参考：[qunqin24/Pulse](https://github.com/qunqin24/Pulse)（Apache-2.0；按行为重写，未复制源码）
+
+---
+
 # OpenUsage
 
 Track your AI coding subscriptions from the macOS menu bar — native Swift edition.
@@ -45,6 +54,7 @@ Most providers read the credentials already on your machine (keychain, auth file
 - **[One-shot CLI](docs/cli.md).** Agents can read stable limit JSON through the same five-minute cache with `openusage`, or bypass freshness with `openusage --force`; the menu-bar app does not need to be running.
 - **[Local HTTP API](docs/local-http-api.md).** Other apps can read machine-friendly limits from `127.0.0.1:6736/v1/limits`; the legacy `/v1/usage` UI contract remains supported. It is loopback-only and never serves credentials; note that browser pages can read it too — see the [privacy note](docs/local-http-api.md#cors-and-privacy).
 - **[Proxy support](docs/proxy.md).** Route provider requests through SOCKS5 or HTTP(S) via `~/.openusage/config.json`.
+- **[Floating rail](docs/floating-rail.md).** Always-on-top quota rings for OpenCode and Cursor, inspired by [Pulse](https://github.com/qunqin24/Pulse). Off by default; turn on in Settings.
 - **Native settings.** Launch at login, global shortcut, icon style, theme, density, 12/24-hour time — see [Settings](docs/settings.md).
 - **[Automatic updates](docs/updates.md).** Signed, notarized in-app updates via Sparkle, with an optional beta channel.
 

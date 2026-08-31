@@ -79,14 +79,14 @@ struct ShortcutRecorderField: View {
     @ViewBuilder
     private var chipContent: some View {
         if isRecording {
-            Text("Type Shortcut…")
+            Text(L10n.t("Type Shortcut…"))
                 .font(.callout)
                 .foregroundStyle(.secondary)
         } else if let currentShortcut {
             Text(currentShortcut.description)
                 .font(.system(.callout, design: .monospaced))
         } else {
-            Text("Record Shortcut")
+            Text(L10n.t("Record Shortcut"))
                 .font(.callout)
                 .foregroundStyle(.secondary)
         }

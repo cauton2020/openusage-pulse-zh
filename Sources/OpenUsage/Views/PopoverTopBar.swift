@@ -24,17 +24,17 @@ struct PopoverTopBar: View {
                 navigationBar(title: customizeTitle, back: customizeBack) {
                     resetAllButton
                 }
-                .alert("Reset All Customization?", isPresented: $isPresentingResetAllConfirm) {
-                    Button("Reset All", role: .destructive) {
+                .alert(L10n.t("Reset All Customization?"), isPresented: $isPresentingResetAllConfirm) {
+                    Button(L10n.t("Reset All"), role: .destructive) {
                         withAnimation(Motion.spring) { onResetAll() }
                     }
-                    Button("Cancel", role: .cancel) {}
+                    Button(L10n.t("Cancel"), role: .cancel) {}
                 } message: {
-                    Text("Turns providers back on for the tools you have installed and resets every provider's metrics and order. Are you sure?")
+                    Text(L10n.t("Turns providers back on for the tools you have installed and resets every provider's metrics and order. Are you sure?"))
                 }
             }
         case .settings:
-            navigationBar(title: "Settings") {
+            navigationBar(title: L10n.t("Settings")) {
                 withAnimation(Motion.modeSwitch) { layout.screen = .dashboard }
             } trailing: {
                 EmptyView()
@@ -43,7 +43,7 @@ struct PopoverTopBar: View {
     }
 
     private var customizeTitle: String {
-        layout.customizeProviderID.flatMap { layout.provider(id: $0)?.displayName } ?? "Customize"
+        layout.customizeProviderID.flatMap { layout.provider(id: $0)?.displayName } ?? L10n.t("Customize")
     }
 
     private func customizeBack() {
@@ -60,7 +60,7 @@ struct PopoverTopBar: View {
         @ViewBuilder trailing: () -> Trailing
     ) -> some View {
         ZStack {
-            Text(title)
+            Text(L10n.t(title))
                 .font(.headline)
                 .lineLimit(1)
                 .frame(maxWidth: .infinity)
@@ -79,7 +79,7 @@ struct PopoverTopBar: View {
 
     private func backButton(action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Label("Back", systemImage: "chevron.backward")
+            Label(L10n.t("Back"), systemImage: "chevron.backward")
                 .labelStyle(.iconOnly)
                 .frame(width: 16, height: 16)
         }

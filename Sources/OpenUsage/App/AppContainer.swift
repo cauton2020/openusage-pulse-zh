@@ -33,6 +33,9 @@ final class AppContainer {
     /// plus the live capture signal. Read by `StatusItemImageUpdater` to swap the strip for the
     /// wordmark while the screen is shared or recorded.
     let privacy: MenuBarPrivacyStore
+    /// The edge-docked quota rail (off by default): its on/off state, auto-hide preference, and where
+    /// it's parked. Read by both the Settings section and the AppKit panel (`FloatingRailController`).
+    let floatingRail: FloatingRailStore
     /// One-time onboarding state (the first-run Customize hint card). Only ever marked pending by
     /// `FirstRunSeeder` on a fresh install, so existing installs never see the card.
     let onboarding: OnboardingStore
@@ -212,6 +215,15 @@ final class AppContainer {
         self.telemetry = telemetry
         self.transparency = PopoverTransparencyStore()
         self.privacy = MenuBarPrivacyStore()
+        // The rail's provider set comes from the live layout order and enablement, so turning OpenCode
+        // or Cursor off in Customize takes its ring away rather than leaving a dead one behind.
+        self.floatingRail = FloatingRailStore(
+            orderedEnabledProviderIDs: { [layout, enablement] in
+                layout.orderedProviderIDs().filter {
+                    FloatingRailStore.candidateProviderIDs.contains($0) && enablement.isEnabled($0)
+                }
+            }
+        )
         self.localAPI = LocalUsageServer(state: { [layout, enablement, dataStore] in
             LocalUsageAPI.State(
                 enabledOrderedIDs: layout.orderedProviderIDs().filter { enablement.isEnabled($0) },
@@ -261,6 +273,7 @@ final class AppContainer {
         notificationSettings.resetToDefaults()
         transparency.resetToDefaults()
         privacy.hideUsageWhileScreenSharing = false
+        floatingRail.resetToDefaults()
         // Same as flipping the Settings toggle off: stops syncing and removes this Mac's document
         // from the shared iCloud container (peers keep their own history).
         iCloudSync.enabled = false

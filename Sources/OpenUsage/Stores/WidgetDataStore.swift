@@ -571,7 +571,7 @@ final class WidgetDataStore {
         guard age >= Self.stalenessThreshold, let duration = Formatters.compactDuration(age) else {
             return nil
         }
-        return StalenessHint(label: "Outdated", tooltip: "Last updated \(duration) ago")
+        return StalenessHint(label: L10n.t("Outdated"), tooltip: L10n.format("Last updated %@ ago", duration))
     }
 
     private func resolve(_ line: MetricLine, descriptor: WidgetDescriptor) -> WidgetData? {
